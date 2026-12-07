@@ -348,6 +348,26 @@ html {
     text-shadow: 0 0 6px rgba(194, 41, 79, 0.5); /* fixed maroon glow - stays identical in both themes, not a token */
 }
 
+/* Inline text links that should read as plain text: keep the surrounding
+   color and font (no browser blue/purple, no underline); a soft fade on hover
+   is the only hint that they're clickable. */
+.quiet-link,
+.quiet-link:visited {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.status-item .accent-text.quiet-link {
+    color: #c2294f; /* keep the fixed maroon, beats `color: inherit` above */
+}
+
+.quiet-link:hover,
+.quiet-link:focus-visible {
+    opacity: 0.7;
+}
+
 /* Mobile-only copyright line, styled to match .accent-text above; desktop
    already shows a copyright in the sidebar footer so this stays hidden there. */
 .mobile-copyright 
